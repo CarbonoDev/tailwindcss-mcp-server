@@ -24,7 +24,7 @@ export class UtilityMapperService implements BaseService {
   async initialize(): Promise<void> {
     await this.loadUtilityMappings();
     await this.loadColorMappings();
-    console.log('UtilityMapperService initialized');
+    console.error('UtilityMapperService initialized');
   }
 
   async cleanup(): Promise<void> {

@@ -36,7 +36,7 @@ export class DocumentationScraperService extends CachedService {
 
   async initialize(): Promise<void> {
     await super.initialize();
-    console.log('DocumentationScraperService initialized');
+    console.error('DocumentationScraperService initialized');
   }
 
   /**
@@ -56,7 +56,7 @@ export class DocumentationScraperService extends CachedService {
     }
 
     try {
-      console.log(`Scraping documentation page: ${fullUrl}`);
+      console.error(`Scraping documentation page: ${fullUrl}`);
       const response = await this.axiosInstance.get(fullUrl);
       
       const document: CachedDocument = {
@@ -140,7 +140,7 @@ export class DocumentationScraperService extends CachedService {
    */
   async scrapeAllUtilities(): Promise<TailwindUtility[]> {
     try {
-      console.log('Scraping all TailwindCSS utilities...');
+      console.error('Scraping all TailwindCSS utilities...');
       
       // Get the main docs page to find all utility categories
       const mainDoc = await this.scrapePage('/docs');
@@ -163,7 +163,7 @@ export class DocumentationScraperService extends CachedService {
         }
       }
 
-      console.log(`Successfully scraped ${utilities.length} utilities`);
+      console.error(`Successfully scraped ${utilities.length} utilities`);
       return utilities;
       
     } catch (error) {
@@ -268,7 +268,7 @@ export class DocumentationScraperService extends CachedService {
    */
   async scrapeAllColors(): Promise<ColorInfo[]> {
     try {
-      console.log('Scraping all TailwindCSS colors...');
+      console.error('Scraping all TailwindCSS colors...');
       
       // Scrape the colors reference page
       const colorsDoc = await this.scrapePage('/docs/customizing-colors');
@@ -291,7 +291,7 @@ export class DocumentationScraperService extends CachedService {
         }
       }
 
-      console.log(`Successfully scraped ${colors.length} colors`);
+      console.error(`Successfully scraped ${colors.length} colors`);
       return colors;
       
     } catch (error) {
